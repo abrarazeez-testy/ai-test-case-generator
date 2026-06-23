@@ -1,0 +1,11 @@
+User can log in to the application using their registered email and password.
+
+Requirements:
+- Login form has email and password fields
+- User is redirected to the dashboard after successful login
+- Account is locked after 5 consecutive failed login attempts
+- Locked account sends an unlock email to the user
+- "Remember me" checkbox keeps the user logged in for 30 days
+- Users can reset their password via a "Forgot password" email link
+- Session expires after 30 minutes of inactivity
+

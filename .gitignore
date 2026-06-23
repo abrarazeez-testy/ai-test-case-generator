@@ -1,0 +1,26 @@
+# Environment / secrets — NEVER commit your API keys
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Generated output files
+output/
+
+# IDE
+.idea/
+.vscode/
+
+# pytest cache
+.pytest_cache/
+.coverage
+

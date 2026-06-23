@@ -1,0 +1,20 @@
+Payment API Specification
+
+POST /api/v1/payments
+- Accepts: JSON body with { amount, currency, card_token, customer_id }
+- amount: positive integer in smallest currency unit (e.g. pence/cents), max 1,000,000
+- currency: ISO 4217 string (e.g. "GBP", "USD")
+- card_token: string, tokenised card reference from payment gateway
+- customer_id: UUID of the authenticated customer
+- Returns 201 with { payment_id, status: "pending" } on success
+- Returns 400 for invalid input
+- Returns 401 if Authorization header is missing or token is invalid
+- Returns 422 if card is declined
+- Requires Bearer token in Authorization header
+
+GET /api/v1/payments/{payment_id}
+- Returns payment status for the given payment ID
+- Only the customer who created the payment can view it (IDOR protection)
+- Returns 404 if payment not found
+- Returns 403 if accessing another customer's payment
+
